@@ -203,6 +203,24 @@ Set project-wide Tween defaults with **gsap.defaults()**:
 gsap.defaults({ duration: 0.6, ease: "power2.out" });
 ```
 
+## Ticker (gsap.ticker)
+
+GSAP drives every animation from one requestAnimationFrame loop. **gsap.ticker.add(fn)** calls `fn(time, deltaTime, frame)` on each tick; remove it with **gsap.ticker.remove(fn)**.
+
+- **gsap.ticker.fps(n)** caps the tick rate but isn't a fixed-cadence clock. After a frame that runs longer than the tick gap, the next tick fires on the very next animation frame so time catches up. Time-based tweens handle that smoothly, but code that advances one discrete step per tick (sprite sheets, fixed-step simulations, frame-by-frame ports) takes two steps almost back to back after a stall.
+- **gsap.ticker.lagSmoothing(threshold, adjustedLag)** (defaults `500` / `33`) handles larger gaps: when more than `threshold` ms pass between ticks, GSAP advances time by only `adjustedLag` ms, so animations resume instead of jumping. `lagSmoothing(0)` turns it off. Stalls under the threshold are unaffected.
+- For a fixed cadence, run the stepping in your own requestAnimationFrame loop that never queues missed steps, and keep GSAP for the tweens:
+
+```javascript
+const gap = 1000 / 12; // 12 steps per second
+let last = 0;
+function loop(ts) {
+  if (ts - last >= gap - 2) { last = ts; step(); } // 2ms tolerance for rAF jitter
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+```
+
 ## Accessibility and responsive (gsap.matchMedia())
 
 **gsap.matchMedia()** (GSAP 3.11+) runs setup code only when a media query matches; when it stops matching, all animations and ScrollTriggers created in that run are **reverted automatically**. Use it for responsive breakpoints (e.g. desktop vs mobile) and for **prefers-reduced-motion** so users who prefer reduced motion get minimal or no animation.
