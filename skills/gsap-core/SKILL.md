@@ -142,6 +142,16 @@ base (out)        .in                .out               .inOut
 "sine"            "sine.in"          "sine.out"        "sine.inOut"
 ```
 
+### Reversing: easeReverse (v3.15+)
+
+When a tween plays backwards (`reverse()`, a yoyo repeat, or a reversed parent timeline), the ease curve also runs backwards by default, so a reversed `"power3.out"` feels like `"power3.in"`. **easeReverse** sets the ease for the backward direction: `true` reuses the forward ease, or pass any ease string or function. GSAP re-eases from the exact point where the playhead changed direction, so a mid-tween reverse doesn't jump. Use it for reversible UI (hover, menus, modals) instead of swapping `ease` before calling `reverse()`. It replaces the deprecated **yoyoEase**.
+
+```javascript
+const tween = gsap.to(".menu", { x: 0, duration: 0.4, ease: "power3.out", easeReverse: true, paused: true });
+button.addEventListener("mouseenter", () => tween.play());
+button.addEventListener("mouseleave", () => tween.reverse());
+```
+
 ### Custom: use CustomEase (plugin)
 
 Simple cubic-bezier values (as used in CSS `cubic-bezier()`): 

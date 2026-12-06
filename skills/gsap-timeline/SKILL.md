@@ -50,6 +50,8 @@ const tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power2.out" } });
 tl.to(".a", { x: 100 }).to(".b", { y: 50 }); // both use 0.5s and power2.out
 ```
 
+Add **easeReverse** (v3.15+, see **gsap-core**) to `defaults` so every child keeps its ease when the timeline plays backwards: `gsap.timeline({ defaults: { ease: "power2.out", easeReverse: true } })`.
+
 ## Timeline Options (constructor)
 
 - **paused: true** — create paused; call `.play()` to start.
