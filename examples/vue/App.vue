@@ -1,8 +1,8 @@
+<script setup>
 /**
  * Minimal GSAP Vue 3 example — follows gsap-frameworks skill: gsap.context, scope, cleanup.
  * Scoped selectors via context; automatic revert on unmount.
  */
-<script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { gsap } from "gsap";
 
