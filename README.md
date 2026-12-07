@@ -36,6 +36,8 @@ Official AI skills for [GSAP](https://gsap.com) (GreenSock Animation Platform). 
 
 ### npx skills (recommended)
 
+The [`skills` CLI](https://github.com/vercel-labs/skills/blob/main/package.json) requires Node.js 22.20.0 or later. If `npx` reports a missing `crc32` export from `node:zlib`, upgrade Node.js and rerun the command.
+
 Works with Cursor, Claude Code, Codex, Windsurf, Copilot, Google Antigravity, and [40+ agents](https://github.com/vercel-labs/skills#supported-agents):
 
 ```bash
