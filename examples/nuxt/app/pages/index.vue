@@ -1,14 +1,17 @@
 <script setup>
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 
 const { gsap, ScrollTrigger, lazyLoadPlugin } = useGSAP();
 
+const heading = ref(null);
 let ctx;
 onMounted(async () => {
   const SplitText = await lazyLoadPlugin("SplitText");
-  
+  const target = heading.value;
+  if (!target) return;
+
   ctx = gsap.context(() => {
-    const split = SplitText.create("h1", {
+    const split = SplitText.create(target, {
       type: "chars",
     });
     gsap.from(split.chars, {
@@ -22,7 +25,7 @@ onMounted(async () => {
       },
     });
 
-    gsap.set("h1", { autoAlpha: 1 });
+    gsap.set(target, { autoAlpha: 1 });
   });
 });
 
@@ -33,7 +36,7 @@ onUnmounted(() => {
 
 <template>
   <main>
-    <h1>GSAP SplitText</h1>
+    <h1 ref="heading">GSAP SplitText</h1>
   </main>
 </template>
 
